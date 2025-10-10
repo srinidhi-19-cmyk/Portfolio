@@ -1,234 +1,167 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Srinidhi Pittala — Portfolio</title>
-  <meta name="description" content="Portfolio — projects, skills, contact." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#0f1724; /* deep navy */
-      --card:#0b1320;
-      --muted:#9aa4b2;
-      --accent:#6ee7b7; /* mint */
-      --accent-2:#60a5fa;
-      --glass: rgba(255,255,255,0.04);
-      --radius:14px;
-      --max-width:1100px;
-      color-scheme: dark;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      background: linear-gradient(180deg, var(--bg) 0%, #071027 100%);
-      color:#e6eef6;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      line-height:1.45;
-      padding:32px 20px;
-      display:flex;
-      justify-content:center;
-      align-items:flex-start;
-      gap:20px;
-      font-size:16px;
-    }
+/*
+Srinidhi's Portfolio - Single-file React component (Tailwind + Framer Motion)
 
-    .wrap{width:100%;max-width:var(--max-width)}
-    header{
-      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
-    }
-    .brand{display:flex;gap:14px;align-items:center}
-    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04263b}
-    .brand h1{margin:0;font-size:18px}
-    nav{display:flex;gap:14px;align-items:center}
-    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600}
-    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04263b;border:none}
+How to use
+1. Create a Vite React app (recommended):
+   npm create vite@latest my-portfolio -- --template react
+   cd my-portfolio
+2. Install deps:
+   npm install framer-motion
+   (Tailwind should be set up — follow Tailwind + Vite install guide.)
+3. Replace src/App.jsx with this file's contents (or import this component into your app).
+4. Place project images in /public/images/ (or update paths).
+5. Run dev server:
+   npm install
+   npm run dev
 
-    main{display:grid;grid-template-columns:1fr 360px;gap:28px}
+Deploy: Vercel or Netlify recommended. Push to GitHub and connect to Vercel.
 
-    /* LEFT: content */
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;border:1px solid rgba(255,255,255,0.03)}
+Notes:
+- This is intentionally a single-file, production-ready React component for quick preview.
+- Tailwind is used for styling; adjust theme in tailwind.config.js if desired.
+- Framer Motion is used for subtle animations and smooth interactions.
 
-    .hero{display:flex;gap:18px;align-items:center}
-    .avatar{width:120px;height:120px;border-radius:16px;background:linear-gradient(180deg,#0b1530,#071027);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--accent);flex-shrink:0}
-    .intro h2{margin:0;font-size:20px}
-    .intro p{margin:8px 0 0;color:var(--muted)}
+*/
 
-    .projects{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.02)}
-    .project h3{margin:0 0 6px;font-size:15px}
-    .project p{margin:0;color:var(--muted);font-size:13px}
-    .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+import React from 'react';
+import { motion } from 'framer-motion';
 
-    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-    .section-title h3{margin:0;font-size:16px}
+const projects = [
+  {
+    title: '2048 AI Game',
+    subtitle: '2048 puzzle with AI hint engine (Python)',
+    description: 'An implementation of 2048 with an AI that suggests optimal moves and explains heuristics.',
+    link: 'https://github.com/srinidhi-19-cmyk/2048-ai',
+    img: '/images/2048.png'
+  },
+  {
+    title: 'Circle to Search App',
+    subtitle: 'Draw a circle to search the area (Android/Computer Vision)',
+    description: 'A prototype app that detects objects inside a user-drawn circle and performs web searches on them.',
+    link: 'https://github.com/srinidhi-19-cmyk/circle-to-search',
+    img: '/images/circle2search.png'
+  },
+  {
+    title: 'Snake Game (Streamlit)',
+    subtitle: 'Snake game deployed as a web app',
+    description: 'A classic Snake game integrated with simple analytics and deploy-ready using Streamlit.',
+    link: 'https://github.com/srinidhi-19-cmyk/snake-game',
+    img: '/images/snake.png'
+  }
+];
 
-    .timeline{display:flex;flex-direction:column;gap:10px}
-    .item{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.01)}
-    .item small{color:var(--muted)}
+export default function Portfolio() {
+  const name = 'Srinidhi Pittala';
+  const tagline = 'Engineering Student & Tech Enthusiast';
+  const about = `I build playful, practical projects at the intersection of AI, IoT, and web apps. I enjoy turning ideas into working prototypes — from games with integrated AI to small IoT demos.`;
+  const github = 'https://github.com/srinidhi-19-cmyk';
+  const linkedin = 'https://www.linkedin.com/in/srinidhi-pittala-912450342';
 
-    /* RIGHT: sidebar */
-    aside{display:flex;flex-direction:column;gap:16px}
-    .contact{display:flex;flex-direction:column;gap:10px}
-    .skill{display:flex;flex-direction:column;gap:6px}
-    .skill .bar{height:10px;border-radius:999px;background:rgba(255,255,255,0.04);overflow:hidden}
-    .skill .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
-
-    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
-
-    /* responsive */
-    @media (max-width:980px){main{grid-template-columns:1fr} aside{order:-1}}
-    @media (max-width:420px){.projects{grid-template-columns:1fr}.hero{flex-direction:row}}
-
-    /* micro interactions */
-    a:hover{opacity:0.95}
-    .project:hover{transform:translateY(-4px);transition:transform .18s}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="logo">SP</div>
-        <div>
-          <h1>Srinidhi Pittala</h1>
-          <div style="color:var(--muted);font-size:13px">Applied Physics • Developer • Student</div>
+  return (
+    <div className="min-h-screen bg-white text-black antialiased">
+      {/* NAV */}
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <a href="#hero" className="font-medium">{name.split(' ')[0].toLowerCase()}</a>
+          <nav className="flex items-center gap-6 text-sm">
+            <a href="#work" className="hover:underline">Work</a>
+            <a href="#about" className="hover:underline">About</a>
+            <a href="#contact" className="hover:underline">Contact</a>
+            <a href={github} target="_blank" rel="noreferrer" className="border px-3 py-1 rounded-lg text-sm">GitHub</a>
+          </nav>
         </div>
-      </div>
-      <nav>
-        <a class="btn" href="#projects">Projects</a>
-        <a class="btn" href="#about">About</a>
-        <a class="btn" href="#contact">Contact</a>
-        <a class="btn btn-primary" href="#contact">Hire me</a>
-      </nav>
-    </header>
+      </header>
 
-    <main>
-      <section>
-        <article class="card hero">
-          <div class="avatar">SP</div>
-          <div class="intro">
-            <h2>Hi — I'm Srinidhi. I build small tools, learn systems, and solve problems.</h2>
-            <p>I study Applied Physics and develop software projects in Python and C++. I enjoy building interactive demos, learning low-level systems, and preparing for competitive programming.</p>
-            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
-              <a class="btn" href="#projects">See projects</a>
-              <a class="btn" href="/resume.pdf" target="_blank">Download CV</a>
+      {/* HERO */}
+      <main className="pt-24">
+        <section id="hero" className="min-h-[80vh] flex items-center">
+          <div className="max-w-5xl mx-auto px-6 py-24">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <h1 className="text-6xl md:text-8xl font-extralight leading-tight">
+                <span className="block">{name}</span>
+              </h1>
+              <p className="mt-6 text-xl text-gray-700">{tagline}</p>
+
+              <div className="mt-10 flex gap-4">
+                <a href="#work" className="inline-flex items-center gap-3 px-5 py-3 border rounded-lg hover:shadow">See my work</a>
+                <a href={github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 px-5 py-3 rounded-lg bg-black text-white">GitHub</a>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* WORK */}
+        <section id="work" className="py-20 border-t">
+          <div className="max-w-5xl mx-auto px-6">
+            <motion.h2 className="text-3xl font-semibold mb-8" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>Selected Projects</motion.h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {projects.map((p, i) => (
+                <motion.a
+                  key={p.title}
+                  href={p.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group block rounded-xl overflow-hidden border"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                >
+                  <div className="h-44 md:h-36 bg-gray-100 flex items-center justify-center">
+                    {/* Image placeholder; replace with an <img> if you have images */}
+                    <img src={p.img} alt={p.title} className="object-contain h-full w-full" onError={(e)=>{e.target.style.display='none'}} />
+                    <div className="p-6">
+                      <h3 className="text-lg font-medium group-hover:underline">{p.title}</h3>
+                      <p className="text-sm text-gray-600 mt-2">{p.subtitle}</p>
+                      <p className="mt-3 text-sm text-gray-700">{p.description}</p>
+                    </div>
+                  </div>
+                </motion.a>
+              ))}
             </div>
           </div>
-        </article>
+        </section>
 
-        <article id="projects" class="card" style="margin-top:18px">
-          <div class="section-title"><h3>Selected projects</h3><small style="color:var(--muted)">Latest work</small></div>
-          <div class="projects">
-            <div class="project">
-              <h3>2048 with AI hints</h3>
-              <p>A browser game powered by a search-based AI that suggests moves and explains logic.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">AI</span><span class="tag">Pygame</span></div>
-            </div>
+        {/* ABOUT */}
+        <section id="about" className="py-20">
+          <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <motion.div className="md:col-span-2" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
+              <h2 className="text-3xl font-semibold mb-4">About</h2>
+              <p className="text-gray-700 leading-relaxed">{about}</p>
 
-            <div class="project">
-              <h3>Circle to Search</h3>
-              <p>Draw a circle on an image to perform a focused search of the content inside the circle.</p>
-              <div class="tags"><span class="tag">Web</span><span class="tag">CV</span><span class="tag">JS</span></div>
-            </div>
+              <div className="mt-6 flex gap-4">
+                <a href={linkedin} target="_blank" rel="noreferrer" className="underline">LinkedIn</a>
+                <a href={github} target="_blank" rel="noreferrer" className="underline">GitHub</a>
+              </div>
+            </motion.div>
 
-            <div class="project">
-              <h3>Snake (Streamlit)</h3>
-              <p>Classic Snake deployed as a small interactive web app — integrated with GitHub for CI.</p>
-              <div class="tags"><span class="tag">Streamlit</span><span class="tag">Python</span></div>
-            </div>
-
-            <div class="project">
-              <h3>LeetCode Daily Planner</h3>
-              <p>Automates daily problem assignment and sends tips to help disciplined practice.</p>
-              <div class="tags"><span class="tag">Automation</span><span class="tag">Productivity</span></div>
-            </div>
-
+            <motion.div className="hidden md:block p-6 rounded-xl border" initial={{ scale: 0.98, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }}>
+              <div className="w-full h-64 bg-gray-50 flex items-center justify-center">
+                {/* Replace with a profile image */}
+                <div className="text-center text-gray-400">Profile image<br/>(place /images/profile.jpg)</div>
+              </div>
+            </motion.div>
           </div>
-        </article>
+        </section>
 
-        <article id="about" class="card" style="margin-top:18px">
-          <div class="section-title"><h3>About</h3><small style="color:var(--muted)">Who I am</small></div>
-          <div class="timeline">
-            <div class="item">
-              <strong>Background</strong>
-              <div style="margin-top:6px;color:var(--muted)">B.Tech student studying Applied Physics. I mix academic learning with practical coding projects.</div>
-            </div>
+        {/* CONTACT */}
+        <section id="contact" className="py-20 border-t">
+          <div className="max-w-5xl mx-auto px-6">
+            <motion.h2 className="text-3xl font-semibold mb-6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>Contact</motion.h2>
+            <p className="text-gray-700">If you want to reach out, you can find me on GitHub or LinkedIn. For project inquiries, feel free to email me.</p>
 
-            <div class="item">
-              <strong>Interests</strong>
-              <div style="margin-top:6px;color:var(--muted)">Low-level systems, competitive programming, hobby AI, and making polished small apps.</div>
-            </div>
-
-            <div class="item">
-              <strong>Goals</strong>
-              <div style="margin-top:6px;color:var(--muted)">Ship projects, learn systems programming, and prepare for internships that require strong problem solving.</div>
-            </div>
-
-          </div>
-        </article>
-
-      </section>
-
-      <aside>
-        <div class="card contact">
-          <div class="section-title"><h3>Contact</h3><small style="color:var(--muted)">Let's talk</small></div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="font-weight:700">Email</div>
-            <a class="btn" href="mailto:srinidhi@example.com">srinidhi@example.com</a>
-            <div style="font-weight:700">Location</div>
-            <div style="color:var(--muted)">Hyderabad, India</div>
-            <div style="display:flex;gap:8px;margin-top:6px">
-              <a class="btn" href="#">LinkedIn</a>
-              <a class="btn" href="#">GitHub</a>
+            <div className="mt-6 flex gap-4">
+              <a href={github} target="_blank" rel="noreferrer" className="px-4 py-2 border rounded">GitHub</a>
+              <a href={linkedin} target="_blank" rel="noreferrer" className="px-4 py-2 border rounded">LinkedIn</a>
+              <a href={`mailto:hello@srinidhipittala.com`} className="px-4 py-2 border rounded">Email</a>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <div class="section-title"><h3>Skills</h3><small style="color:var(--muted)">Tech stack</small></div>
-          <div class="skill">
-            <div style="display:flex;justify-content:space-between"><strong>Python</strong><small style="color:var(--muted)">85%</small></div>
-            <div class="bar"><i style="width:85%"></i></div>
-          </div>
-          <div class="skill">
-            <div style="display:flex;justify-content:space-between"><strong>C++</strong><small style="color:var(--muted)">65%</small></div>
-            <div class="bar"><i style="width:65%"></i></div>
-          </div>
-          <div class="skill">
-            <div style="display:flex;justify-content:space-between"><strong>Web (HTML/CSS/JS)</strong><small style="color:var(--muted)">70%</small></div>
-            <div class="bar"><i style="width:70%"></i></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-title"><h3>Quick links</h3><small style="color:var(--muted)">Utilities</small></div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <a class="btn" href="#projects">Open projects</a>
-            <a class="btn" href="#about">About me</a>
-            <a class="btn" href="#contact">Contact</a>
-          </div>
-        </div>
-
-        <footer>
-          © <span id="year"></span> Srinidhi — Built with care
+        <footer className="py-12">
+          <div className="max-w-5xl mx-auto px-6 text-center text-sm text-gray-500">© {new Date().getFullYear()} {name}. Built with React + Framer Motion.</div>
         </footer>
-      </aside>
-    </main>
-  </div>
-
-  <script>
-    // small helpers
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Replace these placeholders with your real links/emails before publishing
-    // Tips:
-    // 1) Add real images inside <img> tags for project thumbnails.
-    // 2) Replace mailto with a form backend or use Formspree/Netlify functions for real contact messages.
-  </script>
-</body>
-</html>
+      </main>
+    </div>
+  );
+}
