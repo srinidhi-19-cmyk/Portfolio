@@ -1,167 +1,106 @@
-/*
-Srinidhi's Portfolio - Single-file React component (Tailwind + Framer Motion)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srinidhi Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #fff;
+      color: #111;
+      scroll-behavior: smooth;
+    }
+    header, section {
+      padding: 80px 10%;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+    }
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+    .project {
+      margin-bottom: 50px;
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+    .project:hover {
+      transform: scale(1.02);
+    }
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      background: #f8f8f8;
+    }
+    a {
+      color: #111;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <h1 class="animate__animated animate__fadeInUp">Srinidhi Pittala</h1>
+    <p class="animate__animated animate__fadeInUp animate__delay-1s">Engineering Student & Tech Enthusiast</p>
+  </header>
 
-How to use
-1. Create a Vite React app (recommended):
-   npm create vite@latest my-portfolio -- --template react
-   cd my-portfolio
-2. Install deps:
-   npm install framer-motion
-   (Tailwind should be set up — follow Tailwind + Vite install guide.)
-3. Replace src/App.jsx with this file's contents (or import this component into your app).
-4. Place project images in /public/images/ (or update paths).
-5. Run dev server:
-   npm install
-   npm run dev
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I'm a passionate engineering student exploring AI, IoT, and creative tech projects. I enjoy building modern, user-friendly applications and learning about emerging technologies.</p>
+  </section>
 
-Deploy: Vercel or Netlify recommended. Push to GitHub and connect to Vercel.
+  <section id="projects">
+    <h2>Projects</h2>
 
-Notes:
-- This is intentionally a single-file, production-ready React component for quick preview.
-- Tailwind is used for styling; adjust theme in tailwind.config.js if desired.
-- Framer Motion is used for subtle animations and smooth interactions.
-
-*/
-
-import React from 'react';
-import { motion } from 'framer-motion';
-
-const projects = [
-  {
-    title: '2048 AI Game',
-    subtitle: '2048 puzzle with AI hint engine (Python)',
-    description: 'An implementation of 2048 with an AI that suggests optimal moves and explains heuristics.',
-    link: 'https://github.com/srinidhi-19-cmyk/2048-ai',
-    img: '/images/2048.png'
-  },
-  {
-    title: 'Circle to Search App',
-    subtitle: 'Draw a circle to search the area (Android/Computer Vision)',
-    description: 'A prototype app that detects objects inside a user-drawn circle and performs web searches on them.',
-    link: 'https://github.com/srinidhi-19-cmyk/circle-to-search',
-    img: '/images/circle2search.png'
-  },
-  {
-    title: 'Snake Game (Streamlit)',
-    subtitle: 'Snake game deployed as a web app',
-    description: 'A classic Snake game integrated with simple analytics and deploy-ready using Streamlit.',
-    link: 'https://github.com/srinidhi-19-cmyk/snake-game',
-    img: '/images/snake.png'
-  }
-];
-
-export default function Portfolio() {
-  const name = 'Srinidhi Pittala';
-  const tagline = 'Engineering Student & Tech Enthusiast';
-  const about = `I build playful, practical projects at the intersection of AI, IoT, and web apps. I enjoy turning ideas into working prototypes — from games with integrated AI to small IoT demos.`;
-  const github = 'https://github.com/srinidhi-19-cmyk';
-  const linkedin = 'https://www.linkedin.com/in/srinidhi-pittala-912450342';
-
-  return (
-    <div className="min-h-screen bg-white text-black antialiased">
-      {/* NAV */}
-      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <a href="#hero" className="font-medium">{name.split(' ')[0].toLowerCase()}</a>
-          <nav className="flex items-center gap-6 text-sm">
-            <a href="#work" className="hover:underline">Work</a>
-            <a href="#about" className="hover:underline">About</a>
-            <a href="#contact" className="hover:underline">Contact</a>
-            <a href={github} target="_blank" rel="noreferrer" className="border px-3 py-1 rounded-lg text-sm">GitHub</a>
-          </nav>
-        </div>
-      </header>
-
-      {/* HERO */}
-      <main className="pt-24">
-        <section id="hero" className="min-h-[80vh] flex items-center">
-          <div className="max-w-5xl mx-auto px-6 py-24">
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="text-6xl md:text-8xl font-extralight leading-tight">
-                <span className="block">{name}</span>
-              </h1>
-              <p className="mt-6 text-xl text-gray-700">{tagline}</p>
-
-              <div className="mt-10 flex gap-4">
-                <a href="#work" className="inline-flex items-center gap-3 px-5 py-3 border rounded-lg hover:shadow">See my work</a>
-                <a href={github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 px-5 py-3 rounded-lg bg-black text-white">GitHub</a>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* WORK */}
-        <section id="work" className="py-20 border-t">
-          <div className="max-w-5xl mx-auto px-6">
-            <motion.h2 className="text-3xl font-semibold mb-8" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>Selected Projects</motion.h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {projects.map((p, i) => (
-                <motion.a
-                  key={p.title}
-                  href={p.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block rounded-xl overflow-hidden border"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08 }}
-                >
-                  <div className="h-44 md:h-36 bg-gray-100 flex items-center justify-center">
-                    {/* Image placeholder; replace with an <img> if you have images */}
-                    <img src={p.img} alt={p.title} className="object-contain h-full w-full" onError={(e)=>{e.target.style.display='none'}} />
-                    <div className="p-6">
-                      <h3 className="text-lg font-medium group-hover:underline">{p.title}</h3>
-                      <p className="text-sm text-gray-600 mt-2">{p.subtitle}</p>
-                      <p className="mt-3 text-sm text-gray-700">{p.description}</p>
-                    </div>
-                  </div>
-                </motion.a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ABOUT */}
-        <section id="about" className="py-20">
-          <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-            <motion.div className="md:col-span-2" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-              <h2 className="text-3xl font-semibold mb-4">About</h2>
-              <p className="text-gray-700 leading-relaxed">{about}</p>
-
-              <div className="mt-6 flex gap-4">
-                <a href={linkedin} target="_blank" rel="noreferrer" className="underline">LinkedIn</a>
-                <a href={github} target="_blank" rel="noreferrer" className="underline">GitHub</a>
-              </div>
-            </motion.div>
-
-            <motion.div className="hidden md:block p-6 rounded-xl border" initial={{ scale: 0.98, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }}>
-              <div className="w-full h-64 bg-gray-50 flex items-center justify-center">
-                {/* Replace with a profile image */}
-                <div className="text-center text-gray-400">Profile image<br/>(place /images/profile.jpg)</div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* CONTACT */}
-        <section id="contact" className="py-20 border-t">
-          <div className="max-w-5xl mx-auto px-6">
-            <motion.h2 className="text-3xl font-semibold mb-6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>Contact</motion.h2>
-            <p className="text-gray-700">If you want to reach out, you can find me on GitHub or LinkedIn. For project inquiries, feel free to email me.</p>
-
-            <div className="mt-6 flex gap-4">
-              <a href={github} target="_blank" rel="noreferrer" className="px-4 py-2 border rounded">GitHub</a>
-              <a href={linkedin} target="_blank" rel="noreferrer" className="px-4 py-2 border rounded">LinkedIn</a>
-              <a href={`mailto:hello@srinidhipittala.com`} className="px-4 py-2 border rounded">Email</a>
-            </div>
-          </div>
-        </section>
-
-        <footer className="py-12">
-          <div className="max-w-5xl mx-auto px-6 text-center text-sm text-gray-500">© {new Date().getFullYear()} {name}. Built with React + Framer Motion.</div>
-        </footer>
-      </main>
+    <div class="project">
+      <h3>2048 AI Game</h3>
+      <p>Built a 2048 puzzle with AI hints using Python. <a href="https://github.com/srinidhi-19-cmyk" target="_blank">View on GitHub</a></p>
     </div>
-  );
-}
+
+    <div class="project">
+      <h3>Circle to Search App</h3>
+      <p>An app that identifies objects inside a drawn circle. <a href="https://github.com/srinidhi-19-cmyk" target="_blank">View on GitHub</a></p>
+    </div>
+
+    <div class="project">
+      <h3>Snake Game</h3>
+      <p>Classic snake game built and deployed with Streamlit and GitHub. <a href="https://github.com/srinidhi-19-cmyk" target="_blank">View on GitHub</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Get in touch with me via:</p>
+    <p>
+      <a href="mailto:srinidhi@example.com">Email</a> |
+      <a href="https://github.com/srinidhi-19-cmyk" target="_blank">GitHub</a> |
+      <a href="https://www.linkedin.com/in/srinidhi-pittala-912450342" target="_blank">LinkedIn</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Srinidhi Pittala. All rights reserved.</p>
+  </footer>
+</body>
+</html>
